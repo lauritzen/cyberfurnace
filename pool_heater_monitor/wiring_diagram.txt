@@ -1,0 +1,77 @@
+ESP32 Pool Heater Monitor - Complete Wiring Diagram
+==================================================
+
+                    ESP32 DevKit
+                 +---------------+
+                 |               |
+                 |          3V3  |------+------+------+------+  (Red - DS18B20 Power)
+                 |               |      |      |      |      |
+                 |               |   +-----+ +-----+ +-----+ +-----+
+                 |               |   | DS1 | | DS2 | | DS3 | | DS4 |
+                 |        GPIO4  |---+-----+-+-----+-+-----+-+-----+  (Yellow - Data)
+                 |               |      |      |      |      |
+                 |               |      +-[4.7kΩ]-+   |      |  (Pull-up resistor)
+                 |               |                    |      |
+                 |           5V  |------+------+------+------+  (Red - Flow Sensor Power)
+                 |               |      |      |      |
+                 |               |  +-------+ +-------+ +-------+
+                 |               |  | YF-   | | YF-G1 | | YF-G1 |
+                 |               |  | DN32  | | Boiler| | Heat  |
+                 |               |  | Pool  | | Circuit| Exchgr|
+                 |       GPIO18  |--+-------+ |       | |       |  (Yellow - Pool flow)
+                 |       GPIO19  |------------+-------+ |       |  (Yellow - Boiler flow)
+                 |       GPIO21  |----------------------+-------+  (Yellow - Exchanger flow)
+                 |               |      |      |      |
+                 |               |      |      |      |
+                 |          GND  |------+------+------+------+  (Black - Common Ground)
+                 |               |
+                 +---------------+
+
+Temperature Sensors (DS18B20):
+-----------------------------
+- Connect all DS18B20 sensors in parallel on GPIO 4
+- Red wire: 3.3V power
+- Yellow wire: Data (GPIO 4)
+- Black wire: Ground
+- 4.7kΩ resistor between 3.3V and GPIO 4 (pull-up)
+
+Flow Sensors:
+------------
+YF-DN32-S (Pool Flow - 1.25" pipe):
+- Red wire: 5V power
+- Yellow wire: Signal to GPIO 18
+- Black wire: Ground
+
+YF-G1 #1 (Boiler Circuit - 1" pipe):
+- Red wire: 5V power
+- Yellow wire: Signal to GPIO 19
+- Black wire: Ground
+
+YF-G1 #2 (Heat Exchanger - 1" pipe):
+- Red wire: 5V power
+- Yellow wire: Signal to GPIO 21
+- Black wire: Ground
+
+Notes:
+------
+1. DS18B20 sensors use 3.3V, flow sensors use 5V
+2. All sensors share common ground
+3. Flow sensors output 3.3V compatible pulses
+4. Install flow sensors with arrow pointing in flow direction
+5. Maximum cable length for DS18B20: ~100m with proper cable
+6. Keep flow sensor cables short to avoid noise
+
+DS18B20 Pinout (TO-92 package):
+    Front view
+    +-------+
+    |DS18B20|
+    +-------+
+    | | | | |
+    1 2 3 4 5
+    G D V     
+    N Q D     
+    D   D     
+
+1 = GND (Ground)
+2 = DQ (Data)
+3 = VDD (Power 3.0-5.5V) 
